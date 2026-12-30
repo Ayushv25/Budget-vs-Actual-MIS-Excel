@@ -1,0 +1,137 @@
+LunchBox Noida
+Budget vs. Actual Expenses | Ayush Verma
+April 2021 to March 2026
+
+PROJECT SUMMARY
+
+1. Business question
+LunchBox Noida is a fictional startup that delivers tiffin meals.
+Which department went over budget, when did it happen and what
+should the owner check first?
+
+2. Data
+The sample covers five financial years, each running from April to March.
+There are 12 expense items per month across Kitchen, Delivery, Marketing
+and Admin. That makes 12 × 60 = 720 simulated monthly expense records.
+
+3. What changed over five years?
+Annual expenses increased from ₹29.55 lakh to ₹80.58 lakh.
+The business stayed within budget in two of the five years.
+The records cover expenses only, so they cannot tell us if profits grew.
+
+4. What happened in FY 2025-26?
+The startup planned to spend ₹78,92,300 and spent ₹80,57,930.
+That is ₹1,65,630 over budget, or 2.10% above plan.
+
+5. Why was the Kitchen overrun bigger than the company overrun?
+Kitchen exceeded its budget by ₹2,36,010. Delivery spent ₹28,940
+less than planned and Marketing spent ₹41,440 less. Admin was on plan.
+The difference is ₹2,36,010 − ₹28,940 − ₹41,440 = ₹1,65,630.
+
+6. What should the owner check?
+Ingredients alone ran ₹2,26,760 over budget. Compare supplier prices,
+meals delivered and food wasted each month. Without those figures,
+we cannot tell whether prices, extra orders or waste caused the increase.
+
+
+HOW TO USE THE WORKBOOK
+
+Dashboard
+Choose a financial year in the yellow cell C5. The department table
+and monthly graph update. The annual graph keeps all five years
+visible so you can compare them.
+
+Monthly
+Read column E for one month's difference and column I for the total
+difference since April. In FY 2025-26, the business was ₹9,840 under
+plan in September. October's extra ₹44,390 put it ₹34,550 over plan.
+
+Ledger
+Filter Financial year to FY 2025-26 and Expense item to Ingredients.
+Select the 12 visible variances in column H to check their sum in Excel.
+Clear the filters afterwards. The dashboard uses its own year selector.
+
+Colour key
+Red means over budget and green means under budget. Brackets indicate
+a negative number. Yellow cells hold the year selection or cost inputs.
+
+
+FORMULAS WITH SHORT NOTES
+
+1. Cost variance — Ledger H7
+=G7-F7
+Actual cost minus budget gives the difference in rupees.
+For April 2021, ₹77,440 − ₹88,300 = −₹10,860 for ingredients.
+
+2. Variance percentage — Ledger I7
+=IFERROR(H7/F7,"n.a.")
+Divide the difference by the budget. Here the cost was 12.30% below plan.
+A zero budget makes the percentage undefined, so Excel shows n.a.
+
+3. Department expenses — Dashboard D8
+=SUMIFS(Ledger!$G$7:$G$726,Ledger!$B$7:$B$726,$C$5,Ledger!$D$7:$D$726,$B8)
+Add actual costs where the year matches C5 and the department matches B8.
+The dollar signs keep the source ranges fixed when copying the formula.
+
+4. Total budget — Dashboard C12
+=SUM(C8:C11)
+Add the four department budgets. To get the overall variance percentage,
+divide the total difference by the total budget. Each department has a
+different budget, so a simple average of the percentages would mislead.
+
+5. Share of costs — Dashboard G8
+=IFERROR(D8/$D$12,"n.a.")
+Divide Kitchen spending by total spending. In FY 2025-26, about ₹63
+of every ₹100 spent went to the Kitchen.
+
+6. Budget used — Dashboard H8
+=IFERROR(D8/C8,"n.a.")
+This compares Kitchen expenses with its own budget. A result of 104.89%
+means the department spent 4.89% more than it planned.
+
+7. Result — Dashboard I8
+=IF(E8>0,"Over budget",IF(E8<0,"Under budget","On budget"))
+A positive difference means extra spending. A negative difference means
+the department spent less than planned. Zero means it met the budget.
+
+8. Annual growth — Dashboard G18
+=IFERROR(D18/D17-1,"n.a.")
+Divide this year's expenses by last year's expenses and subtract one.
+The first year has no earlier year to compare with, so it shows n.a.
+
+9. Month and year — Monthly B8
+=DATE(VALUE(MID($C$5,4,4)),4,1)
+MID takes the starting year from the financial year label. DATE uses it
+to create 1 April. Excel displays only the month and year.
+
+10. Monthly expenses — Monthly D8
+=SUMIFS(Ledger!$G$7:$G$726,Ledger!$C$7:$C$726,$B8)
+Add the actual costs for the date in B8. Each monthly record uses
+the first day of its month, so each date matches 12 expense items.
+
+11. Running total — Monthly G9
+=SUM(C$8:C9)
+The sum starts in April and ends in May. When you copy it down, the
+first row stays fixed and the last row changes to include another month.
+
+12. Year-to-date difference — Monthly I9
+=H9-G9
+Subtract the running budget from running expenses. This shows whether
+the company is above or below budget since April.
+
+13. Data checks — Monthly C24:C27
+The first two checks should be zero. Each year should have 144 rows
+and no blank amounts. The original data also has one unique record
+for every month and expense item. Recheck duplicates after editing.
+
+
+PRACTICE BEFORE AN INTERVIEW
+
+Select FY 2025-26. On a copy, change Ledger G583 from ₹2,49,200 to
+₹2,50,200. April's variance should rise from ₹4,000 to ₹5,000 and the
+annual overrun should reach ₹1,66,630. Undo the change afterwards.
+
+Résumé example
+Analysed 720 simulated startup expense records in Excel using SUMIFS,
+conditional formatting and charts to track five years of spending
+and identify a ₹1.66 lakh budget overrun in FY 2025-26.
